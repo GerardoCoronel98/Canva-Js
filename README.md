@@ -1,64 +1,64 @@
 # StudioMaderas — Canvas Presentation Editor
 
-Editor web de diseño y presentaciones inspirado en Canva. Permite a los usuarios crear, editar y descargar contenido visual (presentaciones, flyers, diseños) usando un canvas interactivo. Incluye gestión de suscripciones, autenticación por roles, almacenamiento en la nube y un sistema de plantillas.
+A Canva-inspired web editor for creating, editing, and downloading visual content (presentations, flyers, designs) using an interactive canvas. Includes subscription management, role-based authentication, cloud storage, and a template system.
 
 ---
 
-## Arquitectura general
+## Architecture
 
 ```
 Canva-Js/
-├── StudioBackend/       # API REST — Node.js + Express
+├── StudioBackend/       # REST API — Node.js + Express
 └── StudioMaderas/       # SPA — React + Vite + Fabric.js
 ```
 
-El frontend se comunica con el backend a través de un proxy de Vite en desarrollo (`/api → localhost:4000`). En producción, ambos deben configurarse con la URL real.
+The frontend communicates with the backend through a Vite dev proxy (`/api → localhost:4000`). In production, both must be configured with the real URL.
 
 ---
 
-## Stack tecnológico
+## Tech Stack
 
-| Capa | Tecnología | Versión |
+| Layer | Technology | Version |
 |---|---|---|
 | Frontend | React | 19.2.4 |
 | Bundler | Vite | 5.4.21 |
 | Canvas | Fabric.js | 7.2.0 |
 | Backend | Node.js + Express | 5.2.1 |
-| Base de datos | MongoDB Atlas | Driver 7.1.0 |
-| Autenticación | JWT + Cookies HTTP-Only | jsonwebtoken 9.x |
-| Almacenamiento | Backblaze B2 (S3-compatible) | AWS SDK v3 |
-| Pagos | Stripe | 20.x |
+| Database | MongoDB Atlas | Driver 7.1.0 |
+| Auth | JWT + HTTP-Only Cookies | jsonwebtoken 9.x |
+| Storage | Backblaze B2 (S3-compatible) | AWS SDK v3 |
+| Payments | Stripe | 20.x |
 | Linting | ESLint (Standard) | — |
 
 ---
 
-## Requisitos previos
+## Prerequisites
 
 - Node.js `>= 20.x`
 - npm `>= 10.x`
-- Cuenta en [MongoDB Atlas](https://www.mongodb.com/atlas)
-- Cuenta en [Backblaze B2](https://www.backblaze.com/b2/cloud-storage.html)
-- Cuenta en [Stripe](https://stripe.com) (para pagos/webhooks)
+- [MongoDB Atlas](https://www.mongodb.com/atlas) account
+- [Backblaze B2](https://www.backblaze.com/b2/cloud-storage.html) account
+- [Stripe](https://stripe.com) account (for payments/webhooks)
 
 ---
 
-## Instalación
+## Installation
 
-### 1. Clonar el repositorio
+### 1. Clone the repository
 
 ```bash
 git clone https://github.com/GerardoCoronel98/Canva-Js.git
 cd Canva-Js
 ```
 
-### 2. Instalar dependencias del backend
+### 2. Install backend dependencies
 
 ```bash
 cd StudioBackend
 npm install
 ```
 
-### 3. Instalar dependencias del frontend
+### 3. Install frontend dependencies
 
 ```bash
 cd ../StudioMaderas
@@ -67,96 +67,96 @@ npm install
 
 ---
 
-## Variables de entorno
+## Environment Variables
 
 ### Backend — `StudioBackend/.env`
 
-Crea el archivo `StudioBackend/.env` con las siguientes variables:
+Create the file `StudioBackend/.env` with the following variables:
 
 ```env
-# Servidor
+# Server
 PORT=4000
 
-# Base de datos
-MONGO_URI=mongodb+srv://<usuario>:<password>@<cluster>.mongodb.net/?appName=<app>
+# Database
+MONGO_URI=mongodb+srv://<user>:<password>@<cluster>.mongodb.net/?appName=<app>
 
-# Autenticación
-SECRET_JWT_KEY=tu_clave_secreta_jwt
+# Authentication
+SECRET_JWT_KEY=your_jwt_secret_key
 SALT_ROUNDS=10
 
 # Stripe
 STRIPE_SECRET_KEY=sk_test_...
 STRIPE_WEBHOOK_SECRET=whsec_...
 
-# URL pública del backend (usada en webhooks y links de pago)
+# Public backend URL (used in webhooks and payment links)
 URL=http://localhost:4000
 
-# Backblaze B2 (almacenamiento S3-compatible)
-B2_KEY_ID=tu_key_id
-B2_APPLICATION_KEY=tu_application_key
-B2_BUCKET_NAME=nombre_del_bucket
+# Backblaze B2 (S3-compatible storage)
+B2_KEY_ID=your_key_id
+B2_APPLICATION_KEY=your_application_key
+B2_BUCKET_NAME=your_bucket_name
 B2_ENDPOINT=https://s3.<region>.backblazeb2.com
 ```
 
-### Frontend — `StudioMaderas/.env` _(opcional)_
+### Frontend — `StudioMaderas/.env` _(optional)_
 
-El frontend en desarrollo usa el proxy de Vite (no necesita URL del backend).
-Para producción, crea `StudioMaderas/.env`:
+In development the frontend uses the Vite proxy and needs no backend URL.
+For production, create `StudioMaderas/.env`:
 
 ```env
-VITE_API_URL=https://tu-backend.com
+VITE_API_URL=https://your-backend.com
 ```
 
 ---
 
-## Ejecutar en desarrollo
+## Running in Development
 
-Abre dos terminales:
+Open two terminals:
 
 **Terminal 1 — Backend:**
 ```bash
 cd StudioBackend
 npm run dev
-# Servidor corriendo en http://localhost:4000
+# Server running at http://localhost:4000
 ```
 
 **Terminal 2 — Frontend:**
 ```bash
 cd StudioMaderas
 npm run dev
-# App corriendo en http://localhost:5173
+# App running at http://localhost:5173
 ```
 
-El frontend proxea automáticamente las llamadas a `/api/*` hacia `http://localhost:4000`.
+The frontend automatically proxies all `/api/*` calls to `http://localhost:4000`.
 
 ---
 
-## Estructura del proyecto
+## Project Structure
 
 ### Backend — `StudioBackend/`
 
 ```
 StudioBackend/
-├── index.js                    # Entry point: conecta MongoDB e inicia Express
+├── index.js                    # Entry point: connects MongoDB and starts Express
 └── src/
-    ├── app.js                  # Registra middlewares y rutas
+    ├── app.js                  # Registers middlewares and routes
     ├── middleware/
-    │   ├── session.js          # Valida JWT desde cookie, popula req.session.user
-    │   ├── subscription.js     # Verifica estado de suscripción activa
-    │   └── upload.js           # Configuración de Multer para subida de archivos
+    │   ├── session.js          # Validates JWT from cookie, populates req.session.user
+    │   ├── subscription.js     # Checks active subscription status
+    │   └── upload.js           # Multer configuration for file uploads
     ├── repositories/
-    │   ├── user.repository.js       # CRUD de usuarios + conexión MongoDB
-    │   ├── plantillas.repository.js # CRUD de diseños guardados
-    │   └── contenido.repository.js  # CRUD de contenido del laboratorio
+    │   ├── user.repository.js       # User CRUD + MongoDB connection
+    │   ├── plantillas.repository.js # Saved designs CRUD
+    │   └── contenido.repository.js  # Lab content CRUD
     ├── routes/
-    │   ├── auth.js             # POST /login, /register, /logout, GET /verify
+    │   ├── auth.js             # POST /login, /register, /logout — GET /verify
     │   ├── admin.js            # POST /admin/set-role
-    │   ├── content.js          # GET/POST/DELETE /content (archivos B2)
-    │   ├── lab.js              # GET/POST /lab (laboratorio)
+    │   ├── content.js          # GET/POST/DELETE /content (B2 files)
+    │   ├── lab.js              # GET/POST /lab
     │   ├── plantillas.js       # GET/POST/PUT/DELETE /plantillas
-    │   └── webhook.js          # POST /webhook (eventos Stripe)
+    │   └── webhook.js          # POST /webhook (Stripe events)
     └── storage/
-        └── b2.js               # Cliente AWS SDK configurado para Backblaze B2
+        └── b2.js               # AWS SDK client configured for Backblaze B2
 ```
 
 ### Frontend — `StudioMaderas/`
@@ -164,122 +164,122 @@ StudioBackend/
 ```
 StudioMaderas/
 ├── index.html
-├── vite.config.js              # Proxy dev: /api → localhost:4000
+├── vite.config.js              # Dev proxy: /api → localhost:4000
 └── src/
     ├── main.jsx                # Entry point: AuthGate (Login | Navigation)
-    ├── index.css               # Estilos globales
+    ├── index.css               # Global styles
     ├── services/
-    │   └── api.js              # Cliente HTTP centralizado (fetch con cookies)
+    │   └── api.js              # Centralized HTTP client (fetch with cookies)
     ├── hooks/
-    │   └── usePreviewUrl.js    # Hook para generar URLs presignadas de B2
+    │   └── usePreviewUrl.js    # Hook for generating B2 presigned URLs
     ├── Navigation/
-    │   ├── Navigation.jsx      # Layout principal con sidebar
+    │   ├── Navigation.jsx      # Main layout with sidebar
     │   ├── Navigation.css
-    │   └── screenRegistry.jsx  # Mapa de rutas de pantallas
+    │   └── screenRegistry.jsx  # Screen route map
     ├── Constants/
-    │   ├── Colors.jsx          # Paleta de colores de la app
-    │   ├── Images.jsx          # Referencias a assets
-    │   └── sidebarConfig.jsx   # Configuración de items del menú lateral
+    │   ├── Colors.jsx          # App color palette
+    │   ├── Images.jsx          # Asset references
+    │   └── sidebarConfig.jsx   # Sidebar menu item configuration
     ├── Components/
-    │   ├── CanvasEditor/       # Editor principal con Fabric.js (canvas interactivo)
-    │   ├── FabricCanvas/       # Wrapper de Fabric.js con eventos y serialización
-    │   ├── RestrictedEditor/   # Editor de solo lectura para usuarios sin suscripción
-    │   ├── SideMenu/           # Sidebar navegable con íconos
-    │   └── MaterialDetailView/ # Vista de detalle de materiales
+    │   ├── CanvasEditor/       # Main Fabric.js canvas editor
+    │   ├── FabricCanvas/       # Fabric.js wrapper with events and serialization
+    │   ├── RestrictedEditor/   # Read-only editor for non-subscribers
+    │   ├── SideMenu/           # Icon-based navigable sidebar
+    │   └── MaterialDetailView/ # Material detail view
     ├── Screens/
-    │   ├── Login/              # LoginScreen — formulario de autenticación
-    │   ├── Homepage/           # Home — pantalla principal tras login
-    │   ├── Laboratorio/        # Laboratorio — gestión de contenido personalizado
-    │   ├── RestrictedLaboratorio/ # Vista restringida para no suscriptores
-    │   ├── MisDisenos/         # Galería de diseños guardados del usuario
-    │   └── Configuration/      # Configuración de cuenta y suscripción
+    │   ├── Login/              # Authentication form
+    │   ├── Homepage/           # Main screen after login
+    │   ├── Laboratorio/        # Lab — custom content management
+    │   ├── RestrictedLaboratorio/ # Restricted view for non-subscribers
+    │   ├── MisDisenos/         # Gallery of user's saved designs
+    │   └── Configuration/      # Account and subscription settings
     └── Images/
-        └── Icons/              # SVGs de íconos de la UI
+        └── Icons/              # UI icon SVGs
 ```
 
 ---
 
 ## API Routes
 
-### Autenticación
+### Authentication
 
-| Método | Ruta | Descripción | Auth |
+| Method | Route | Description | Auth |
 |---|---|---|---|
-| `POST` | `/register` | Registrar usuario nuevo | No |
-| `POST` | `/login` | Login — devuelve cookie JWT | No |
-| `POST` | `/logout` | Invalida la sesión | Sí |
-| `GET` | `/verify` | Verifica token y devuelve datos del usuario | Sí |
+| `POST` | `/register` | Create a new user | No |
+| `POST` | `/login` | Login — sets JWT cookie | No |
+| `POST` | `/logout` | Invalidates the session | Yes |
+| `GET` | `/verify` | Verifies token and returns user data | Yes |
 
 ### Admin
 
-| Método | Ruta | Descripción | Auth |
+| Method | Route | Description | Auth |
 |---|---|---|---|
-| `POST` | `/admin/set-role` | Asigna rol a un usuario | Admin |
+| `POST` | `/admin/set-role` | Assign a role to a user | Admin |
 
-### Contenido (Backblaze B2)
+### Content (Backblaze B2)
 
-| Método | Ruta | Descripción | Auth |
+| Method | Route | Description | Auth |
 |---|---|---|---|
-| `GET` | `/content` | Lista archivos del usuario en B2 | Sí |
-| `POST` | `/content` | Sube archivo a B2 | Sí |
-| `DELETE` | `/content/:id` | Elimina archivo de B2 | Sí |
+| `GET` | `/content` | List user's files in B2 | Yes |
+| `POST` | `/content` | Upload a file to B2 | Yes |
+| `DELETE` | `/content/:id` | Delete a file from B2 | Yes |
 
-### Laboratorio
+### Lab
 
-| Método | Ruta | Descripción | Auth |
+| Method | Route | Description | Auth |
 |---|---|---|---|
-| `GET` | `/lab` | Lista contenido del laboratorio | Sí |
-| `POST` | `/lab` | Sube contenido al laboratorio | Sí + Suscripción |
+| `GET` | `/lab` | List lab content | Yes |
+| `POST` | `/lab` | Upload lab content | Yes + Subscription |
 
-### Plantillas (Diseños)
+### Templates (Designs)
 
-| Método | Ruta | Descripción | Auth |
+| Method | Route | Description | Auth |
 |---|---|---|---|
-| `GET` | `/plantillas` | Lista diseños guardados del usuario | Sí |
-| `POST` | `/plantillas` | Guarda un diseño (JSON del canvas) | Sí |
-| `PUT` | `/plantillas/:id` | Actualiza un diseño existente | Sí |
-| `DELETE` | `/plantillas/:id` | Elimina un diseño | Sí |
+| `GET` | `/plantillas` | List user's saved designs | Yes |
+| `POST` | `/plantillas` | Save a design (canvas JSON) | Yes |
+| `PUT` | `/plantillas/:id` | Update an existing design | Yes |
+| `DELETE` | `/plantillas/:id` | Delete a design | Yes |
 
 ### Webhooks
 
-| Método | Ruta | Descripción |
+| Method | Route | Description |
 |---|---|---|
-| `POST` | `/webhook` | Recibe eventos de Stripe (pagos, suscripciones) |
+| `POST` | `/webhook` | Receives Stripe events (payments, subscriptions) |
 
 ---
 
-## Flujo de autenticación
+## Authentication Flow
 
 ```
-1. POST /login → Backend valida credenciales
-2. Backend firma JWT y lo envía como cookie HTTP-Only
-3. Frontend no accede al token directamente (httpOnly)
-4. Cada request incluye la cookie automáticamente
-5. sessionMiddleware valida el JWT y popula req.session.user
-6. subscriptionMiddleware verifica estado activo en rutas protegidas
+1. POST /login → Backend validates credentials
+2. Backend signs JWT and sends it as an HTTP-Only cookie
+3. Frontend never accesses the token directly (httpOnly)
+4. Every request sends the cookie automatically
+5. sessionMiddleware validates the JWT and populates req.session.user
+6. subscriptionMiddleware checks active status on protected routes
 ```
 
 ---
 
-## Build para producción
+## Production Build
 
 ### Frontend
 
 ```bash
 cd StudioMaderas
 npm run build
-# Output en StudioMaderas/dist/
+# Output in StudioMaderas/dist/
 ```
 
 ### Backend
 
-El backend no requiere build. En producción, reemplaza `npm run dev` por:
+No build step required. In production, replace `npm run dev` with:
 
 ```bash
 node index.js
 ```
 
-O usa un process manager como [PM2](https://pm2.keymetrics.io/):
+Or use a process manager like [PM2](https://pm2.keymetrics.io/):
 
 ```bash
 pm2 start index.js --name studio-backend
@@ -287,15 +287,15 @@ pm2 start index.js --name studio-backend
 
 ---
 
-## Notas de seguridad
+## Security Notes
 
-- El archivo `StudioBackend/.env` está excluido del repositorio por `.gitignore` — **nunca lo subas a Git**
-- Las cookies JWT se envían con `httpOnly: true` para prevenir acceso desde JavaScript
-- Las URLs de archivos en B2 se generan como URLs presignadas con expiración temporal
-- Los webhooks de Stripe se verifican con `STRIPE_WEBHOOK_SECRET` para prevenir solicitudes falsas
+- `StudioBackend/.env` is excluded from the repository via `.gitignore` — **never commit it**
+- JWT cookies are sent with `httpOnly: true` to prevent JavaScript access
+- B2 file URLs are generated as presigned URLs with a short expiration time
+- Stripe webhooks are verified with `STRIPE_WEBHOOK_SECRET` to prevent forged requests
 
 ---
 
-## Autor
+## Author
 
 Gerardo Coronel — [GerardoCoronel98](https://github.com/GerardoCoronel98)
