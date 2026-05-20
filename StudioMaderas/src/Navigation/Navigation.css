@@ -1,0 +1,48 @@
+.app-shell {
+  min-height: 100vh;
+  background: #e7e7e7;
+}
+
+.app-shell__content {
+  height: 100vh;
+  margin-left: 50px;
+  min-width: 0;
+  position: relative;
+  overflow-y: auto;
+}
+
+.app-shell__screen {
+  min-height: 100vh;
+  will-change: opacity, transform;
+  transition:
+    opacity var(--screen-transition-ms, 260ms) cubic-bezier(0.22, 1, 0.36, 1),
+    transform var(--screen-transition-ms, 260ms) cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.app-shell__content.is-visible .app-shell__screen {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.app-shell__content.is-entering .app-shell__screen {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  animation: screen-enter var(--screen-transition-ms, 220ms) cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.app-shell__content.is-leaving .app-shell__screen {
+  opacity: 0;
+  transform: translateY(8px) scale(0.998);
+}
+
+@keyframes screen-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.998);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}

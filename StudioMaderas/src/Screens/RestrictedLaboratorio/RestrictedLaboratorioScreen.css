@@ -1,0 +1,175 @@
+.rlab {
+  height: 100vh;
+  background: var(--app-bg, #e7e7e7);
+  overflow: hidden;
+}
+
+.rlab__catalog {
+  width: 100%;
+  min-height: 100%;
+  overflow-y: auto;
+  display: flex;
+  justify-content: center;
+  box-sizing: border-box;
+  padding: 32px 40px 32px;
+}
+
+.rlab__layout {
+  width: min(1100px, 100%);
+}
+
+/* ── Título principal ───────────────────────────────────────────────────────── */
+
+.rlab__main-title {
+  margin: 0;
+  text-align: center;
+  font-size: clamp(1.2rem, 2vw, 1.6rem);
+  font-weight: 500;
+  color: #1b1b1b;
+  letter-spacing: 0.02em;
+}
+
+/* ── Search bar ─────────────────────────────────────────────────────────────── */
+
+.rlab__search {
+  position: relative;
+  margin: 18px auto 0;
+  width: min(900px, 100%);
+  height: 38px;
+  border: 1px solid #707070;
+  border-radius: 999px;
+  background: #efefef;
+  box-shadow: 0 2px 6px rgb(0 0 0 / 0.16);
+  display: flex;
+  overflow: hidden;
+  align-items: center;
+}
+
+.rlab__search-input {
+  flex: 1;
+  border: 0;
+  background: transparent;
+  color: #2d2d2d;
+  font-size: 0.85rem;
+  padding: 0 36px 0 18px;
+  height: 100%;
+  outline: none;
+}
+
+.rlab__search-input::placeholder { color: #9a9a9a; }
+
+.rlab__search-clear {
+  position: absolute;
+  right: 12px;
+  background: none;
+  border: none;
+  color: #888;
+  cursor: pointer;
+  font-size: 12px;
+  padding: 4px;
+  line-height: 1;
+}
+.rlab__search-clear:hover { color: #333; }
+
+/* ── Helper text ────────────────────────────────────────────────────────────── */
+
+.rlab__helper {
+  margin-top: 14px;
+  display: flex;
+  justify-content: center;
+}
+
+.rlab__helper-text {
+  margin: 0;
+  font-size: 0.82rem;
+  color: #2f2f2f;
+  text-align: center;
+}
+
+/* ── Feedback ───────────────────────────────────────────────────────────────── */
+
+.rlab__feedback {
+  margin-top: 24px;
+  text-align: center;
+  color: #666;
+  font-size: 13px;
+}
+
+.rlab__feedback--error { color: #c0392b; }
+
+/* ── Sección y grid ─────────────────────────────────────────────────────────── */
+
+.rlab__section { margin-top: 20px; }
+
+.rlab__section-title {
+  margin: 0 0 10px;
+  font-size: 1rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: #2a2a2a;
+}
+
+.rlab__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+  gap: 14px;
+}
+
+/* ── Card ───────────────────────────────────────────────────────────────────── */
+
+.rlab-card {
+  border: 0;
+  background: transparent;
+  text-align: left;
+  padding: 0;
+  margin: 0;
+  cursor: pointer;
+}
+
+.rlab-card__thumb {
+  width: 100%;
+  aspect-ratio: 9 / 16;
+  border: 1px solid #8a8a8a;
+  background: #fff;
+  overflow: hidden;
+  transition: box-shadow 180ms ease, transform 180ms ease;
+}
+
+.rlab-card:hover .rlab-card__thumb {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgb(0 0 0 / 0.14);
+}
+
+.rlab-card__title {
+  margin: 6px 0 0;
+  font-size: 0.72rem;
+  color: #303030;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.rlab-card.is-loading .rlab-card__thumb {
+  background: linear-gradient(90deg, #ddd 25%, #eee 50%, #ddd 75%);
+  background-size: 200% 100%;
+  animation: rlab-shimmer 1.4s infinite;
+}
+
+@keyframes rlab-shimmer {
+  0%   { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* ── Responsive ─────────────────────────────────────────────────────────────── */
+
+@media (max-width: 1080px) {
+  .rlab__catalog { padding: 24px 20px 24px; }
+  .rlab__grid { grid-template-columns: repeat(auto-fill, minmax(90px, 1fr)); gap: 10px; }
+}
+
+@media (max-width: 720px) {
+  .rlab__catalog { padding: 20px 12px 20px; }
+  .rlab__main-title { font-size: 1.1rem; }
+  .rlab__search { height: 34px; margin-top: 14px; }
+  .rlab__grid { grid-template-columns: repeat(3, 1fr); gap: 10px; }
+}

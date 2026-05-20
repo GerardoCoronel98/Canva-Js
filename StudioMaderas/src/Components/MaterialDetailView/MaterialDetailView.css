@@ -1,0 +1,467 @@
+.material-viewer {
+  width: 100%;
+  min-height: 100%;
+  background: #0c0c0f;
+  color: #f7f7f7;
+  padding: clamp(18px, 2.5vh, 28px) clamp(20px, 2vw, 30px);
+  box-sizing: border-box;
+  display: grid;
+  grid-template-rows: auto 1fr;
+}
+
+.material-viewer__topbar {
+  width: min(1400px, 100%);
+  margin: 0 auto clamp(12px, 1.8vh, 18px);
+}
+
+.material-viewer__back {
+  border: 1px solid #434348;
+  background: transparent;
+  color: #f4f4f4;
+  border-radius: 999px;
+  padding: 8px 14px;
+  font-size: 0.92rem;
+  cursor: pointer;
+}
+
+.material-viewer__frame {
+  width: min(1400px, 100%);
+  margin: 0 auto;
+  border: 1px solid #2a2a2f;
+  background: #111116;
+  align-self: center;
+}
+
+.material-viewer__media {
+  position: relative;
+  width: 100%;
+  height: clamp(560px, 78vh, 860px);
+  min-height: clamp(560px, 78vh, 860px);
+  overflow: hidden;
+  background: #0a0a0d;
+  display: grid;
+  grid-template-columns: minmax(0, var(--preview-width)) minmax(360px, 1fr);
+  --blend-width: 84px;
+  --preview-width: min(60%, 860px);
+  transition: grid-template-columns 360ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.material-viewer__media-placeholder {
+  position: relative;
+  inset: auto;
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  background: linear-gradient(135deg, #2a3244 0%, #1a212d 52%, #101620 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  isolation: isolate;
+}
+
+.material-viewer__media-placeholder::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgb(255 255 255 / 0.06), rgb(255 255 255 / 0)),
+    repeating-linear-gradient(
+      135deg,
+      rgb(255 255 255 / 0.08) 0 1px,
+      transparent 1px 18px
+    );
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+.material-viewer__media-placeholder span {
+  position: relative;
+  z-index: 1;
+  font-size: 0.98rem;
+  color: #f2f3f7;
+  opacity: 0.98;
+  letter-spacing: 0.04em;
+  text-shadow: 0 1px 3px rgb(0 0 0 / 0.45);
+}
+
+.material-viewer__blend {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(var(--preview-width) - var(--blend-width));
+  width: calc(var(--blend-width) * 1.7);
+  pointer-events: none;
+  z-index: 2;
+  background: linear-gradient(
+    90deg,
+    rgb(7 10 16 / 0) 0%,
+    rgb(7 10 16 / 0.08) 16%,
+    rgb(4 6 10 / 0.22) 32%,
+    rgb(2 3 5 / 0.46) 52%,
+    rgb(1 2 3 / 0.72) 74%,
+    rgb(0 0 0 / 0.94) 100%
+  );
+  transition:
+    left 360ms cubic-bezier(0.22, 1, 0.36, 1),
+    width 360ms cubic-bezier(0.22, 1, 0.36, 1),
+    background 360ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.material-viewer__overlay {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  z-index: 3;
+  background: #000;
+  padding: 26px 24px 20px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  transition:
+    padding 360ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.material-viewer--vertical .material-viewer__media {
+  --blend-width: 110px;
+  --preview-width: min(36%, 500px);
+}
+
+.material-viewer--vertical .material-viewer__blend {
+  background: linear-gradient(
+    90deg,
+    rgb(7 10 16 / 0) 0%,
+    rgb(7 10 16 / 0.06) 14%,
+    rgb(4 6 10 / 0.18) 28%,
+    rgb(2 3 5 / 0.38) 46%,
+    rgb(1 2 3 / 0.68) 68%,
+    rgb(0 0 0 / 0.93) 100%
+  );
+}
+
+.material-viewer--vertical .material-viewer__overlay {
+  padding: 22px 24px 18px;
+}
+
+.material-viewer--vertical .material-viewer__title {
+  font-size: clamp(1.9rem, 3vw, 3.2rem);
+}
+
+.material-viewer--vertical .material-viewer__description p {
+  font-size: 0.94rem;
+  line-height: 1.28;
+}
+
+.material-viewer__meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.material-viewer__stars {
+  font-size: 1.5rem;
+  letter-spacing: 0.12em;
+  color: #fff;
+}
+
+.material-viewer__meta-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.material-viewer__chip {
+  border: 1px solid #a7a7af;
+  border-radius: 2px;
+  font-size: 0.7rem;
+  padding: 1px 6px;
+}
+
+.material-viewer__lang {
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  color: #d8d8d8;
+}
+
+.material-viewer__date {
+  font-size: 0.72rem;
+  letter-spacing: 0.03em;
+  color: #d8d8d8;
+}
+
+.material-viewer__title {
+  margin: 0;
+  font-size: clamp(2.1rem, 4vw, 4rem);
+  line-height: 1.02;
+  font-weight: 700;
+}
+
+.material-viewer__description {
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.material-viewer__description p {
+  margin: 0 0 12px;
+  color: #ebebeb;
+  line-height: 1.3;
+  font-size: 1.02rem;
+}
+
+.material-viewer__downloads {
+  margin-top: auto;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  position: relative;
+}
+
+.material-viewer__download-dropdown {
+  position: relative;
+  min-width: 160px;
+}
+
+.material-viewer__download-trigger {
+  width: 100%;
+  border: 1px solid #6e7078;
+  background: rgb(0 0 0 / 0.62);
+  color: #fff;
+  border-radius: 7px;
+  height: 28px;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+  cursor: pointer;
+  font-size: 0.85rem;
+  transition: border-color 180ms ease, background-color 180ms ease;
+}
+
+.material-viewer__download-trigger.is-pending {
+  border-color: #545760;
+  color: rgb(255 255 255 / 0.72);
+}
+
+.material-viewer__download-trigger.is-ready {
+  border-color: #f4f6fb;
+  background: linear-gradient(180deg, #fff 0%, #f7f8fb 100%);
+  color: #0e1014;
+  box-shadow:
+    inset 0 0 0 1px rgb(255 255 255 / 0.95),
+    0 0 16px rgb(255 255 255 / 0.6),
+    0 0 30px rgb(209 220 255 / 0.45);
+}
+
+.material-viewer__download-trigger:hover {
+  border-color: #8c8f99;
+}
+
+.material-viewer__download-trigger.is-ready:hover {
+  border-color: #ffffff;
+  background: #ffffff;
+  box-shadow:
+    inset 0 0 0 1px rgb(255 255 255 / 1),
+    0 0 20px rgb(255 255 255 / 0.78),
+    0 0 40px rgb(216 227 255 / 0.58);
+}
+
+.material-viewer__download-main {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 0 9px;
+}
+
+.material-viewer__download-icon {
+  font-size: 1rem;
+  line-height: 1;
+}
+
+.material-viewer__download-caret {
+  width: 30px;
+  min-width: 30px;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.material-viewer__download-trigger.is-ready .material-viewer__download-caret {
+  color: #0e1014;
+}
+
+.material-viewer__download-trigger.is-ready .material-viewer__download-icon {
+  color: #0e1014;
+}
+
+.material-viewer__download-caret-icon {
+  width: 8px;
+  height: 8px;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(45deg);
+  transform-origin: center;
+  transition: transform 220ms ease;
+}
+
+.material-viewer__download-dropdown.is-open .material-viewer__download-caret-icon {
+  transform: rotate(-135deg);
+}
+
+.material-viewer__download-trigger::after {
+  content: '';
+  position: absolute;
+  right: 30px;
+  top: 4px;
+  bottom: 4px;
+  width: 1px;
+  background: #6e7078;
+}
+
+.material-viewer__download-trigger.is-ready::after {
+  background: rgb(14 16 20 / 0.28);
+}
+
+.material-viewer__download-menu {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 6px);
+  min-width: 220px;
+  padding: 8px;
+  border: 1px solid #6e7078;
+  border-radius: 8px;
+  background: rgb(0 0 0 / 0.88);
+  box-shadow: 0 10px 24px rgb(0 0 0 / 0.45);
+  display: grid;
+  gap: 6px;
+  opacity: 0;
+  transform: translateY(6px);
+  pointer-events: none;
+  transition: opacity 180ms ease, transform 220ms ease;
+}
+
+.material-viewer__download-dropdown.is-open .material-viewer__download-menu {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.material-viewer__download-group {
+  display: grid;
+  gap: 5px;
+}
+
+.material-viewer__download-group-title {
+  margin: 0;
+  font-size: 0.62rem;
+  letter-spacing: 0.07em;
+  color: #b8bac1;
+  text-transform: uppercase;
+}
+
+.material-viewer__download-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 5px;
+}
+
+.material-viewer__download-option {
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: transparent;
+  color: #f3f3f4;
+  padding: 6px 8px;
+  font-size: 0.64rem;
+  text-align: center;
+  line-height: 1.1;
+  cursor: pointer;
+  transition: border-color 180ms ease, background-color 180ms ease;
+}
+
+.material-viewer__download-option:hover {
+  border-color: #6d7078;
+  background: rgb(255 255 255 / 0.04);
+}
+
+.material-viewer__download-option.is-selected {
+  border-color: #8b8e98;
+  background: rgb(255 255 255 / 0.08);
+}
+
+@media (max-width: 1080px) {
+  .material-viewer__download-dropdown {
+    min-width: 160px;
+  }
+
+  .material-viewer__media {
+    min-height: clamp(500px, 72vh, 760px);
+    height: clamp(500px, 72vh, 760px);
+    --blend-width: 68px;
+    --preview-width: min(54%, 620px);
+  }
+
+  .material-viewer--vertical .material-viewer__media {
+    --blend-width: 88px;
+    --preview-width: min(40%, 420px);
+  }
+}
+
+@media (max-width: 900px) {
+  .material-viewer {
+    padding: 12px;
+  }
+
+  .material-viewer__media {
+    height: auto;
+    min-height: 76vh;
+    display: block;
+  }
+
+  .material-viewer__overlay {
+    position: static;
+    width: 100%;
+    min-height: 56%;
+    background: linear-gradient(180deg, rgb(0 0 0 / 0.05) 0%, rgb(0 0 0 / 0.92) 25%, #000 100%);
+  }
+
+  .material-viewer__blend {
+    display: none;
+  }
+
+  .material-viewer--vertical .material-viewer__media {
+    display: block;
+  }
+
+  .material-viewer--vertical .material-viewer__media-placeholder {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .material-viewer--vertical .material-viewer__overlay {
+    width: 100%;
+  }
+
+  .material-viewer__download-dropdown {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .material-viewer__download-menu {
+    left: 0;
+    right: 0;
+    min-width: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .material-viewer__media,
+  .material-viewer__blend,
+  .material-viewer__overlay,
+  .material-viewer__download-menu,
+  .material-viewer__download-caret-icon {
+    transition: none !important;
+    animation: none !important;
+  }
+}

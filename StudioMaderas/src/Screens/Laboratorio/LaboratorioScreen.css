@@ -1,0 +1,212 @@
+.laboratorio {
+  height: 100vh;
+  background: var(--app-bg, #e7e7e7);
+  overflow: hidden;
+}
+
+.laboratorio__catalog {
+  width: 100%;
+  min-height: 100%;
+  overflow-y: auto;
+  display: flex;
+  justify-content: center;
+  box-sizing: border-box;
+  padding: 32px 40px 32px;
+}
+
+.laboratorio__layout {
+  width: min(1100px, 100%);
+}
+
+/* ── Título principal ───────────────────────────────────────────────────────── */
+
+.laboratorio__main-title {
+  margin: 0;
+  text-align: center;
+  font-size: clamp(1.2rem, 2vw, 1.6rem);
+  font-weight: 500;
+  color: #1b1b1b;
+  letter-spacing: 0.02em;
+}
+
+/* ── Search row ─────────────────────────────────────────────────────────────── */
+
+.laboratorio__search-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: min(960px, 100%);
+  margin: 18px auto 0;
+}
+
+.laboratorio__search {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  height: 38px;
+  border: 1px solid #707070;
+  border-radius: 999px;
+  background: #efefef;
+  box-shadow: 0 2px 6px rgb(0 0 0 / 0.16);
+  display: flex;
+  overflow: hidden;
+  align-items: center;
+}
+
+.laboratorio__upload-btn {
+  flex-shrink: 0;
+  padding: 6px 18px;
+  height: 38px;
+  border-radius: 999px;
+  border: 1.5px solid #a0a0a0;
+  background: transparent;
+  color: #2a2a2a;
+  font-size: 0.78rem;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 140ms ease, border-color 140ms ease;
+}
+
+.laboratorio__upload-btn:hover:not(:disabled) {
+  background: rgba(0, 0, 0, 0.06);
+  border-color: #707070;
+}
+
+.laboratorio__upload-btn:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.laboratorio__search-input {
+  flex: 1;
+  border: 0;
+  background: transparent;
+  color: #2d2d2d;
+  font-size: 0.85rem;
+  padding: 0 36px 0 18px;
+  height: 100%;
+  outline: none;
+}
+
+.laboratorio__search-input::placeholder { color: #9a9a9a; }
+
+.laboratorio__search-clear {
+  position: absolute;
+  right: 12px;
+  background: none;
+  border: none;
+  color: #888;
+  cursor: pointer;
+  font-size: 12px;
+  padding: 4px;
+  line-height: 1;
+}
+.laboratorio__search-clear:hover { color: #333; }
+
+/* ── Helper text ────────────────────────────────────────────────────────────── */
+
+.laboratorio__helper {
+  margin-top: 14px;
+  display: flex;
+  justify-content: center;
+}
+
+.laboratorio__helper-text {
+  margin: 0;
+  font-size: 0.82rem;
+  color: #2f2f2f;
+  text-align: center;
+}
+
+/* ── Feedback / estados ─────────────────────────────────────────────────────── */
+
+.laboratorio__feedback {
+  margin-top: 24px;
+  text-align: center;
+  color: #666;
+  font-size: 13px;
+}
+
+.laboratorio__feedback--error { color: #c0392b; }
+
+/* ── Sección y grid ─────────────────────────────────────────────────────────── */
+
+.laboratorio__section { margin-top: 20px; }
+
+.laboratorio__section-title {
+  margin: 0 0 10px;
+  font-size: 1rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: #2a2a2a;
+}
+
+.laboratorio__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+  gap: 14px;
+}
+
+/* ── Card (vertical 9:16 para flyers) ──────────────────────────────────────── */
+
+.lab-card {
+  border: 0;
+  background: transparent;
+  text-align: left;
+  padding: 0;
+  margin: 0;
+  cursor: pointer;
+}
+
+.lab-card__thumb {
+  width: 100%;
+  aspect-ratio: 9 / 16;
+  border: 1px solid #8a8a8a;
+  background: #fff;
+  overflow: hidden;
+  transition: box-shadow 180ms ease, transform 180ms ease;
+}
+
+.lab-card:hover .lab-card__thumb {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgb(0 0 0 / 0.14);
+}
+
+.lab-card__title {
+  margin: 6px 0 0;
+  font-size: 0.72rem;
+  color: #303030;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Shimmer mientras carga la URL */
+.lab-card.is-loading .lab-card__thumb {
+  background: linear-gradient(90deg, #ddd 25%, #eee 50%, #ddd 75%);
+  background-size: 200% 100%;
+  animation: lab-shimmer 1.4s infinite;
+}
+
+@keyframes lab-shimmer {
+  0%   { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* ── Responsive ─────────────────────────────────────────────────────────────── */
+
+@media (max-width: 1080px) {
+  .laboratorio__catalog { padding: 24px 20px 24px; }
+  .laboratorio__grid { grid-template-columns: repeat(auto-fill, minmax(90px, 1fr)); gap: 10px; }
+}
+
+@media (max-width: 720px) {
+  .laboratorio__catalog { padding: 20px 12px 20px; }
+  .laboratorio__main-title { font-size: 1.1rem; }
+  .laboratorio__search-row { margin-top: 14px; gap: 8px; }
+  .laboratorio__search { height: 34px; }
+  .laboratorio__upload-btn { height: 34px; }
+  .laboratorio__grid { grid-template-columns: repeat(3, 1fr); gap: 10px; }
+}
