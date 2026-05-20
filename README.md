@@ -1,4 +1,4 @@
-# StudioMaderas — Canvas Presentation Editor
+# Studio — Canvas Presentation Editor
 
 A Canva-inspired web editor for creating, editing, and downloading visual content (presentations, flyers, designs) using an interactive canvas. Includes subscription management, role-based authentication, cloud storage, and a template system.
 
